@@ -69,7 +69,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelectProje
           aria-hidden="true"
         >
           <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#5C5146] border border-[#EBE7E0] shadow-xs">
-            {project.category}
+            {project.category[0]}
           </span>
           {project.practice && (
             <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#7E8F7C] text-white shadow-xs flex items-center gap-1">

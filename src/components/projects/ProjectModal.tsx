@@ -30,6 +30,7 @@ import {
   Zap
 } from 'lucide-react';
 import { Project } from '../../types';
+import { IssueDetail } from './IssueDetail';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -209,7 +210,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, open, onClo
         {tabValue === 0 && (
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             <div>
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', mb: 1 }}>
+              <Typography variant="subtitle2" sx={{ 
+                fontFamily: '"Caveat", cursive, sans-serif',
+                fontSize: "1.6rem",
+                fontWeight: 700,
+                color: 'secondary.dark',
+                mb: 1
+                }}>
                 Project Overview
               </Typography>
               <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.7 }}>
@@ -217,10 +224,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, open, onClo
               </Typography>
             </div>
 
-            {/* Metrics */}
+            {/* Metrics (đang ẩn) */}
             {project.metrics && project.metrics.length > 0 && (
-              <div>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', mb: 1.5 }}>
+              <div className="hidden">
+                <Typography variant="subtitle2" sx={{ 
+                  fontFamily: '"Caveat", cursive, sans-serif',
+                  fontSize: "1.6rem",
+                  fontWeight: 700,
+                  color: 'secondary.dark',
+                  mb: 1
+                  }}
+                >
                   Project Highlights
                 </Typography>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -234,10 +248,34 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, open, onClo
               </div>
             )}
 
-            {/* Scope */}
-            {project.scope && (
+            {/* Key Challenges */}
+            {project.issues && project.issues.length > 0 && (
               <div>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', mb: 1.5 }}>
+                <Typography variant="subtitle2" sx={{ 
+                  fontFamily: '"Caveat", cursive, sans-serif',
+                  fontSize: "1.6rem",
+                  fontWeight: 700,
+                  color: 'secondary.dark',
+                  mb: 1
+                  }}
+                >
+                  Key Challenges
+                </Typography>
+                <IssueDetail key={project.id} issues={project.issues} />
+              </div>
+            )}
+
+            {/* Scope (đang ẩn) */}
+            {project.scope && (
+              <div className="hidden">
+                <Typography variant="subtitle2" sx={{ 
+                  fontFamily: '"Caveat", cursive, sans-serif',
+                  fontSize: "1.6rem",
+                  fontWeight: 700,
+                  color: 'secondary.dark',
+                  mb: 1
+                  }}
+                >
                   Scope
                 </Typography>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

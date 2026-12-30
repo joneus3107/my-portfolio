@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ThemeProvider, CssBaseline, Box } from '@mui/material';
 import { createAppTheme } from './theme/muiTheme';
 import {
@@ -17,6 +17,9 @@ import {
   contactMethod
 } from './data/portfolioData';
 import { ProfileData, Project } from './types';
+
+// API
+import { getPortfolioProjects } from './services/apiService';
 
 // Layout & Sections
 import { Navbar } from './components/layout/Navbar';
@@ -38,22 +41,28 @@ export default function App() {
 
   // App State
   const [profile, setProfile] = useState<ProfileData>(initialProfile);
-  const [projects, setProjects] = useState<Project[]>(sampleProjects);
+  const [projects, setProjects] = useState<Project[]>([]);
   const [resumeDocOpen, setResumeDocOpen] = useState(false);
   const [customizerOpen, setCustomizerOpen] = useState(false);
 
-  const handleUpdateProfile = (newProfile: ProfileData) => {
-    setProfile(newProfile);
-  };
+  // const handleUpdateProfile = (newProfile: ProfileData) => {
+  //   setProfile(newProfile);
+  // };
 
-  const handleAddProject = (newProject: Project) => {
-    setProjects([newProject, ...projects]);
-  };
+  // const handleAddProject = (newProject: Project) => {
+  //   setProjects([newProject, ...projects]);
+  // };
 
-  const handleResetDefaults = () => {
-    setProfile(initialProfile);
-    setProjects(sampleProjects);
-  };
+  // const handleResetDefaults = () => {
+  //   setProfile(initialProfile);
+  //   setProjects(sampleProjects);
+  // };
+
+  useEffect(() => {
+    getPortfolioProjects()
+      .then(data => setProjects(data))
+      .catch(err => console.error(err))
+  }, [])
 
   return (
     <ThemeProvider theme={theme}>

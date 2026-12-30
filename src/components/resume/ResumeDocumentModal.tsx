@@ -58,7 +58,7 @@ export const ResumeDocumentModal: React.FC<ResumeDocumentModalProps> = ({
         </h3>
         <div className='pl-3'>
           <p className="text-xs text-zinc-600 mb-1.5 leading-relaxed">
-            {project.longDescription}
+            {project.description}
           </p>
           {project.scope && (
             <>
@@ -197,12 +197,7 @@ export const ResumeDocumentModal: React.FC<ResumeDocumentModalProps> = ({
           <section className="mb-6">
             <ResumeTitle>Some Projects</ResumeTitle>
             <div className='flex flex-col gap-2'>
-              {projects.filter(project => project.id === 'netflix-ui').map(project => (
-                <div key={project.id}>
-                  {showProjectInfo(project)}
-                </div>
-              ))}
-              {projects.filter(project => project.id !== 'netflix-ui').slice(0, 2).map(project => (
+              {projects.map(project => (
                 <div key={project.id}>
                   {showProjectInfo(project)}
                 </div>

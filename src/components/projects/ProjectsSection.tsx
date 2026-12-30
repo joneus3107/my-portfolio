@@ -19,16 +19,16 @@ interface ProjectsSectionProps {
   projects: Project[];
 }
 
-const categories = ['All', 'WordPress', 'ReactJS', 'Full-Stack'] as const;
-
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
+  const categories = ['All', ...new Set(projects.flatMap(p => p.category))];
+
   const filteredProjects = useMemo(() => {
     return projects.filter((p) => {
-      const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
+      const matchesCategory = selectedCategory === 'All' || p.category.includes(selectedCategory);
       const query = searchQuery.toLowerCase().trim();
       const matchesQuery =
         !query ||
@@ -83,7 +83,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
           {/* Category Filter Buttons */}
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
             {categories.map((cat) => {
-              const count = cat === 'All' ? projects.length : projects.filter(p => p.category === cat).length;
+              const count = cat === 'All' ? projects.length : projects.filter(p => p.category.includes(cat)).length;
               const isSelected = selectedCategory === cat;
 
               return (

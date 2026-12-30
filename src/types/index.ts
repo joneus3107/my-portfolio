@@ -1,10 +1,16 @@
+export interface ProjectIssue {
+  issue: string;
+  desc: string;
+  answer: string;
+}
+
 export interface Project {
   id: string;
   title: string;
   tagline: string;
   description: string;
   longDescription?: string;
-  category: 'WordPress' | 'ReactJS' | 'Full-Stack';
+  category: string[];
   practice: boolean;
   image: string;
   mockupType?: 'browser' | 'mobile' | 'dashboard';
@@ -14,6 +20,7 @@ export interface Project {
   scope?: string[];
   techArchitecture?: string[];
   techStack: { label: string, value: string[] }[];
+  issues?: ProjectIssue[];
 }
 
 export interface WorkExperience {
